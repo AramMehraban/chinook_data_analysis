@@ -1,4 +1,4 @@
--- Total Revenue 
+-- -- Revenue Analysis (Total Revenue )
 SELECT ROUND(SUM(total),2) As Total_Revenue
 FROM Invoice;
 
@@ -11,7 +11,9 @@ FROM invoice
 GROUP BY month
 ORDER BY month;
 
--- Top Customers
+
+
+-- Customer Analysis (Top Customers)
 
 SELECT
     c.FirstName || ' ' || c.LastName AS customer_name,
@@ -23,7 +25,7 @@ GROUP BY customer_name
 ORDER BY total_spent DESC
 LIMIT 10;
 
--- Best Genre
+-- Genre Analysis (Genre Sales)
 SELECT
     g.Name AS genre,
     COUNT(il.InvoiceLineId) AS total_sales
@@ -34,3 +36,10 @@ JOIN Genre g
 ON t.GenreId = g.GenreId
 GROUP BY Genre
 ORDER BY total_sales DESC;
+
+
+
+
+
+
+
